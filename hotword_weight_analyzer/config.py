@@ -10,9 +10,9 @@ from pathlib import Path
 
 @dataclass
 class Config:
-    model_name: str = "iic/speech_paraformer-large-vad-punc_asr_nat-zh-cn-16k-common-vocab8404-pytorch"
-    vad_model: Optional[str] = None
-    punc_model: Optional[str] = None
+    model_name: str = "damo/speech_paraformer-large-contextual_asr_nat-zh-cn-16k-common-vocab8404"
+    vad_model: Optional[str] = "damo/speech_fsmn_vad_zh-cn-16k-common-pytorch"
+    punc_model: Optional[str] = "damo/punc_ct-transformer_zh-cn-common-vocab272727-pytorch"
     device: str = "cpu"
     ncpu: int = 4
     log_level: str = "INFO"

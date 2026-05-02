@@ -14,9 +14,14 @@ import numpy as np
 
 from funasr.auto.auto_model import AutoModel
 
-from .metrics import RecognitionRateCalculator
-from .visualization import Visualizer, RegressionAnalyzer
-from .config import Config
+try:
+    from .metrics import RecognitionRateCalculator
+    from .visualization import Visualizer, RegressionAnalyzer
+    from .config import Config
+except ImportError:
+    from metrics import RecognitionRateCalculator
+    from visualization import Visualizer, RegressionAnalyzer
+    from config import Config
 
 
 @dataclass

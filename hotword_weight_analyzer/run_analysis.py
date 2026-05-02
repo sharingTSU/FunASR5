@@ -6,15 +6,18 @@ import sys
 import argparse
 from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_current_dir = os.path.dirname(os.path.abspath(__file__))
+_project_root = os.path.dirname(_current_dir)
+sys.path.insert(0, _project_root)
+sys.path.insert(0, _current_dir)
 
-from hotword_weight_analyzer import (
-    HotwordWeightAnalyzer,
+from config import (
     Config,
     TestConfig,
     get_default_hotwords,
     get_default_weight_sequence
 )
+from main import HotwordWeightAnalyzer
 
 
 def parse_args():
@@ -75,8 +78,8 @@ def parse_args():
     parser.add_argument(
         "--model", "-m",
         type=str,
-        default="iic/speech_paraformer-large-vad-punc_asr_nat-zh-cn-16k-common-vocab8404-pytorch",
-        help="ASR模型名称"
+        default="damo/speech_paraformer-large-contextual_asr_nat-zh-cn-16k-common-vocab8404",
+        help="ASR模型名称 (热词版: damo/speech_paraformer-large-contextual_asr_nat-zh-cn-16k-common-vocab8404)"
     )
     
     parser.add_argument(

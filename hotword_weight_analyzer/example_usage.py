@@ -4,15 +4,18 @@
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_current_dir = os.path.dirname(os.path.abspath(__file__))
+_project_root = os.path.dirname(_current_dir)
+sys.path.insert(0, _project_root)
+sys.path.insert(0, _current_dir)
 
-from hotword_weight_analyzer import (
-    HotwordWeightAnalyzer,
+from config import (
     Config,
     TestConfig,
     get_default_hotwords,
     get_default_weight_sequence
 )
+from main import HotwordWeightAnalyzer
 
 
 def basic_usage_example():
